@@ -1,0 +1,2542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>27学习助手</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f7;
+            color: #222;
+            padding: 24px 16px 60px;
+        }
+
+        button {
+            -webkit-appearance: none;
+            appearance: none;
+            font-family: inherit;
+            color: inherit;
+            -webkit-text-fill-color: currentColor;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .brand-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            object-fit: cover;
+            display: block;
+            flex: 0 0 auto;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #eee;
+        }
+
+        .site-title {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .disclaimer-body p {
+            font-size: 14.5px;
+            line-height: 1.85;
+            color: #444;
+            margin-bottom: 11px;
+        }
+
+        .disclaimer-body {
+            max-height: 50vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 6px;
+        }
+
+        .advice-body p {
+            font-size: 15.5px;
+            line-height: 1.9;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .advice-body .advice-em {
+            font-weight: 800;
+            color: #111;
+            font-size: 16px;
+        }
+
+        .order-open-btn {
+            border: 0;
+            background: #111;
+            color: #fff;
+            border-radius: 999px;
+            padding: 10px 20px;
+            font-size: 15px;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .order-open-btn:active {
+            opacity: 0.85;
+        }
+
+        .contact-open-btn {
+            border: 1px solid #ddd;
+            background: #fff;
+            border-radius: 999px;
+            padding: 9px 20px;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            color: #222;
+        }
+
+        .contact-open-btn:active {
+            background: #eee;
+        }
+
+        .nav-wrap {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 26px;
+        }
+
+        .nav-btn {
+            border: none;
+            background: #e9e9ed;
+            color: #333;
+            padding: 11px 24px;
+            border-radius: 999px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-btn.active {
+            background: #fff;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-title {
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .intro-box {
+            background: #eeeeef;
+            border-left: 5px solid #222;
+            padding: 18px 20px;
+            border-radius: 4px;
+            margin-bottom: 22px;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .plan-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px 22px;
+            margin-bottom: 14px;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .plan-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .plan-name-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .plan-name {
+            font-size: 23px;
+            font-weight: 800;
+            color: #17171a;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        .plan-badge {
+            flex: 0 0 auto;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1;
+            color: #12a150;
+            background: #e6f7ec;
+            border-radius: 999px;
+            padding: 4px 9px;
+        }
+
+        .plan-meta {
+            font-size: 14px;
+            color: #7d7d86;
+            line-height: 1.75;
+        }
+
+        .plan-model {
+            font-size: 12.5px;
+            color: #a2a2aa;
+            line-height: 1.8;
+        }
+
+        .plan-price {
+            flex: 0 0 auto;
+            font-size: 26px;
+            font-weight: 800;
+            color: #17171a;
+            letter-spacing: 0.3px;
+        }
+
+        @media (max-width: 480px) {
+            .plan-card {
+                padding: 17px 16px;
+                gap: 10px;
+            }
+
+            .plan-name {
+                font-size: 20px;
+            }
+
+            .plan-meta {
+                font-size: 13px;
+            }
+
+            .plan-price {
+                font-size: 21px;
+            }
+        }
+
+        .accordion-item {
+            background: #fff;
+            border-radius: 16px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .accordion-header {
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 20px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 19px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            color: #17171a;
+            -webkit-text-fill-color: #17171a;
+            text-decoration: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .accordion-header:link,
+        .accordion-header:visited,
+        .accordion-header:hover,
+        .accordion-header:focus,
+        .accordion-header:active,
+        .accordion-header.open {
+            color: #17171a;
+            -webkit-text-fill-color: #17171a;
+            text-decoration: none;
+            outline: none;
+        }
+
+        .accordion-header span {
+            color: inherit;
+            -webkit-text-fill-color: inherit;
+        }
+
+        .accordion-header .sub-title {
+            color: #17171a;
+            -webkit-text-fill-color: #17171a;
+        }
+
+        .accordion-header .sub-desc {
+            color: #8a8a93;
+            -webkit-text-fill-color: #8a8a93;
+        }
+
+        .arrow {
+            width: 12px;
+            height: 12px;
+            border-right: 2.5px solid #333;
+            border-bottom: 2.5px solid #333;
+            transform: rotate(45deg);
+            transition: transform 0.25s;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        .accordion-item.open>.accordion-header .arrow {
+            transform: rotate(-135deg);
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-item.open>.accordion-body {
+            max-height: 5000px;
+        }
+
+        .pad {
+            padding: 4px 22px 22px;
+            line-height: 1.8;
+            font-size: 15.5px;
+        }
+
+        .pad img {
+            width: 100%;
+            max-width: 360px;
+            height: auto;
+            border-radius: 12px;
+            margin: 12px auto;
+            display: block;
+        }
+
+        .pad video {
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+            border-radius: 12px;
+            margin: 12px auto;
+            display: block;
+            background: #000;
+        }
+
+        .step-imgs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .step-imgs img {
+            width: 100%;
+            height: auto;
+            max-height: 320px;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            background: #fff;
+        }
+
+        .accordion-item.level2 {
+            background: #fafafc;
+            border: 1px solid #e9e9ee;
+            box-shadow: none;
+            border-radius: 14px;
+            margin-bottom: 10px;
+        }
+
+        .accordion-item.level2 .accordion-header {
+            padding: 16px 18px;
+            font-size: 16.5px;
+            font-weight: 600;
+        }
+
+        .accordion-item.level2 .pad {
+            padding: 0 18px 18px;
+        }
+
+        .sub-title-wrap {
+            display: block;
+            text-align: left;
+        }
+
+        .sub-title {
+            display: block;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: #17171a;
+        }
+
+        .sub-desc {
+            display: block;
+            font-size: 13px;
+            font-weight: 400;
+            color: #8a8a93;
+            margin-top: 4px;
+        }
+
+        .file-link {
+            display: inline-block;
+            margin-top: 8px;
+            color: #245bdb;
+            text-decoration: none;
+        }
+
+        .notice-mask {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 18px;
+        }
+
+        .notice-mask.hide {
+            display: none;
+        }
+
+        .notice-card {
+            width: 100%;
+            max-width: 520px;
+            background: #fff;
+            border-radius: 20px;
+            padding: 26px 24px 22px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+            animation: noticeIn 0.28s ease;
+        }
+
+        @keyframes noticeIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .notice-card h2 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+
+        .notice-sub {
+            font-size: 13.5px;
+            color: #888;
+            margin-bottom: 16px;
+        }
+
+        .notice-body {
+            max-height: 42vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid #eee;
+            background: #fafafc;
+            border-radius: 14px;
+            padding: 16px 16px 6px;
+            margin-bottom: 18px;
+        }
+
+        .notice-body p {
+            font-size: 14.5px;
+            line-height: 1.85;
+            color: #444;
+            margin-bottom: 10px;
+        }
+
+        .notice-body p strong {
+            color: #111;
+        }
+
+        .notice-btn {
+            width: 100%;
+            border: none;
+            background: #111;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 15px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        .notice-btn:disabled {
+            background: #d7d7dd;
+            color: #8b8b93;
+            cursor: not-allowed;
+        }
+
+        .notice-btn:not(:disabled):active {
+            opacity: 0.85;
+        }
+
+        .notice-tip {
+            text-align: center;
+            font-size: 12.5px;
+            color: #9a9aa2;
+            margin-top: 10px;
+        }
+
+        .pad video {
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+            border-radius: 12px;
+            margin: 12px auto 16px;
+            display: block;
+            background: #000;
+        }
+
+        .rule-table {
+            border: 1px solid #eeeeF2;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 0 0 10px;
+        }
+
+        .rule-row {
+            display: flex;
+            gap: 14px;
+            padding: 13px 16px;
+            border-bottom: 1px solid #eeeeF2;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .rule-row:last-child {
+            border-bottom: 0;
+        }
+
+        .rule-k {
+            flex: 0 0 92px;
+            font-weight: 700;
+            color: #17171a;
+        }
+
+        .rule-v {
+            flex: 1;
+            min-width: 0;
+            color: #444;
+        }
+
+        .acc-caption {
+            font-size: 15px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 10px;
+        }
+
+        .rule-tip {
+            font-size: 14.5px;
+            color: #6b6b73;
+            margin-bottom: 16px;
+        }
+
+        .alert-box {
+            background: #fff1f0;
+            border: 1px solid #ffd6d3;
+            border-left: 5px solid #e23c33;
+            border-radius: 6px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+        }
+
+        .alert-box p {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #a8231b;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .alert-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .alert-em {
+            font-size: 19px !important;
+            font-weight: 800 !important;
+            color: #c1121f !important;
+        }
+
+        .notice-text p {
+            font-size: 15.5px;
+            line-height: 1.95;
+            color: #333;
+            margin-bottom: 14px;
+        }
+
+        .notice-text .notice-strong {
+            font-weight: 700;
+            color: #111;
+        }
+
+        .search-btn {
+            width: 40px;
+            height: 40px;
+            flex: 0 0 auto;
+            border: 1px solid #ddd;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            color: #222;
+            padding: 0;
+            transition: 0.2s;
+        }
+
+        .search-btn svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        .search-btn:active {
+            background: #eee;
+            transform: scale(0.94);
+        }
+
+        .search-panel {
+            position: fixed;
+            inset: 0;
+            z-index: 950;
+            background: rgba(0, 0, 0, 0.45);
+            display: none;
+            padding: 12vh 16px 16px;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .search-panel.show {
+            display: flex;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 640px;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            animation: noticeIn 0.22s ease;
+        }
+
+        .search-input-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 16px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .search-input-row svg {
+            width: 20px;
+            height: 20px;
+            flex: 0 0 auto;
+            color: #888;
+        }
+
+        .search-input-row input {
+            flex: 1;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            font-size: 16px;
+            font-family: inherit;
+            color: #111;
+            padding: 6px 0;
+        }
+
+        .search-cancel {
+            border: 0;
+            background: transparent;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            font-family: inherit;
+            flex: 0 0 auto;
+        }
+
+        .search-results {
+            max-height: 52vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .search-hit {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f2f2f5;
+            cursor: pointer;
+            display: block;
+        }
+
+        .search-hit:active {
+            background: #f6f6f9;
+        }
+
+        .search-hit b {
+            display: block;
+            font-size: 15.5px;
+            color: #111;
+            margin-bottom: 4px;
+        }
+
+        .search-hit span {
+            display: block;
+            font-size: 13px;
+            color: #8a8a93;
+            line-height: 1.6;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .search-hit em {
+            display: inline-block;
+            font-style: normal;
+            font-size: 11.5px;
+            color: #6b6b73;
+            background: #f0f0f5;
+            border-radius: 6px;
+            padding: 2px 7px;
+            margin-top: 6px;
+        }
+
+        .search-hit mark {
+            background: #ffe89a;
+            color: inherit;
+            padding: 0 1px;
+            border-radius: 3px;
+        }
+
+        .search-empty {
+            padding: 26px 18px;
+            text-align: center;
+            font-size: 14px;
+            color: #999;
+        }
+
+        .flash {
+            animation: flashBg 1.6s ease;
+        }
+
+        @keyframes flashBg {
+            0%, 60% {
+                box-shadow: 0 0 0 3px rgba(255, 196, 0, 0.55);
+            }
+            100% {
+                box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+            }
+        }
+
+        .lookup-view {
+            position: fixed;
+            inset: 0;
+            z-index: 900;
+            background: #f6f6f7;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .lookup-view.show {
+            display: flex;
+        }
+
+        .lookup-header {
+            background: #fff;
+            border-bottom: 1px solid #eee;
+        }
+
+        .lookup-header-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .lookup-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lookup-brand img {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: #eee;
+        }
+
+        .lookup-brand span {
+            font-size: 17px;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .lookup-back {
+            border: 1px solid #ddd;
+            background: #fff;
+            color: #333;
+            border-radius: 999px;
+            padding: 9px 20px;
+            font-size: 15px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .lookup-back:active {
+            background: #f2f2f5;
+        }
+
+        .lookup-main {
+            flex: 1;
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 90px 24px 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .lookup-title {
+            font-family: "Songti SC", "SimSun", "Noto Serif SC", serif;
+            font-size: 76px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            line-height: 1.1;
+            color: #111;
+            margin: 0 0 18px;
+        }
+
+        .lookup-sub {
+            font-size: 15.5px;
+            color: #777;
+            margin-bottom: 40px;
+        }
+
+        .lookup-divider {
+            height: 1px;
+            background: #e3e3e6;
+        }
+
+        .lookup-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 18px;
+            padding: 26px 24px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+        }
+
+        .lookup-card label {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 12px;
+        }
+
+        .lookup-row {
+            display: flex;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .lookup-field {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #fff;
+            padding-right: 8px;
+        }
+
+        .lookup-field input {
+            flex: 1;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            padding: 13px 14px;
+            font-size: 15px;
+            font-family: inherit;
+            color: #111;
+        }
+
+        .lookup-field input::placeholder {
+            color: #a5a5ad;
+        }
+
+        .lookup-eye {
+            border: 0;
+            background: transparent;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            padding: 6px 8px;
+            font-family: inherit;
+        }
+
+        .lookup-submit {
+            border: 0;
+            background: #111;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 0 26px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .lookup-submit:active {
+            opacity: 0.85;
+        }
+
+        .lookup-status {
+            margin-top: 14px;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #b4453a;
+            min-height: 20px;
+        }
+
+        .lookup-status.ok {
+            color: #2f7d4f;
+        }
+
+        @media (max-width: 860px) {
+            .lookup-main {
+                grid-template-columns: 1fr;
+                gap: 26px;
+                padding: 40px 18px 50px;
+            }
+
+            .lookup-title {
+                font-size: 48px;
+                letter-spacing: 2px;
+            }
+
+            .lookup-sub {
+                margin-bottom: 24px;
+            }
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lightbox.show {
+            display: flex;
+        }
+
+        .lightbox img,
+        .lightbox video {
+            max-width: 94vw;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+            background: #000;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .lightbox-close:active {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .pad img,
+        .pad video {
+            cursor: zoom-in;
+        }
+
+        .modal-mask {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 99;
+            align-items: flex-end;
+        }
+
+        .modal-mask.show {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #fff;
+            width: 100%;
+            border-radius: 24px 24px 0 0;
+            padding: 26px 22px 40px;
+        }
+
+        .modal-card h3 {
+            font-size: 22px;
+            margin-bottom: 18px;
+        }
+
+        .contact-row {
+            padding: 14px 0;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+
+        .order-list {
+            max-height: 50vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 8px;
+        }
+
+        .notice-line {
+            padding: 13px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14.5px;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .notice-line:last-child {
+            border-bottom: 0;
+        }
+
+        .notice-line b {
+            display: block;
+            font-size: 15px;
+            color: #17171a;
+            margin-bottom: 4px;
+        }
+
+        .qr-box {
+            margin: 4px 0 18px;
+            padding: 16px;
+            border: 1px solid #eee;
+            border-radius: 16px;
+            background: #fafafc;
+            text-align: center;
+        }
+
+        .qr-box img {
+            width: 180px;
+            max-width: 60%;
+            height: auto;
+            display: block;
+            margin: 0 auto 10px;
+            border-radius: 10px;
+            background: #fff;
+            cursor: zoom-in;
+        }
+
+        .qr-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #17171a;
+            margin-bottom: 6px;
+        }
+
+        .qr-desc {
+            font-size: 13px;
+            color: #8a8a93;
+            line-height: 1.7;
+        }
+
+        .modal-close {
+            margin-top: 20px;
+            width: 100%;
+            border: none;
+            background: #f0f0f3;
+            padding: 13px;
+            border-radius: 999px;
+            font-size: 16px;
+            cursor: pointer;
+            color: #222;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background:
+                radial-gradient(42% 38% at 12% 6%, rgba(126, 168, 255, 0.55), transparent 72%),
+                radial-gradient(40% 34% at 88% 2%, rgba(255, 148, 199, 0.5), transparent 72%),
+                radial-gradient(48% 38% at 78% 46%, rgba(150, 255, 230, 0.4), transparent 74%),
+                radial-gradient(45% 36% at 16% 78%, rgba(180, 160, 255, 0.42), transparent 74%);
+            filter: blur(48px);
+            opacity: 0.9;
+        }
+
+        .contact-open-btn,
+        .order-open-btn,
+        .advice-open-btn,
+        .lookup-back {
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, 0.72),
+                    rgba(255, 255, 255, 0.42));
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            backdrop-filter: blur(16px) saturate(180%);
+            color: #16161a;
+            box-shadow:
+                0 4px 14px rgba(20, 25, 50, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+            transition: transform .22s cubic-bezier(.2, .8, .3, 1),
+                box-shadow .22s ease,
+                background .22s ease,
+                opacity .22s ease;
+        }
+
+        .contact-open-btn:hover,
+        .order-open-btn:hover,
+        .advice-open-btn:hover {
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, 0.85),
+                    rgba(255, 255, 255, 0.55));
+            transform: translateY(-1px);
+            box-shadow:
+                0 8px 22px rgba(20, 25, 50, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-open-btn:active,
+        .order-open-btn:active,
+        .advice-open-btn:active {
+            transform: scale(0.96);
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, 0.62),
+                    rgba(255, 255, 255, 0.34));
+        }
+
+        .order-open-btn {
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, 0.72),
+                    rgba(255, 255, 255, 0.42));
+            border-color: rgba(255, 255, 255, 0.75);
+            color: #16161a;
+            box-shadow:
+                0 4px 14px rgba(20, 25, 50, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .order-open-btn:hover {
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, 0.85),
+                    rgba(255, 255, 255, 0.55));
+        }
+
+        .search-btn {
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, 0.72),
+                    rgba(255, 255, 255, 0.42));
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            backdrop-filter: blur(16px) saturate(180%);
+            box-shadow:
+                0 4px 14px rgba(20, 25, 50, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: transform .22s cubic-bezier(.2, .8, .3, 1), background .22s ease;
+        }
+
+        .search-btn:hover {
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, 0.86),
+                    rgba(255, 255, 255, 0.56));
+        }
+
+        .search-btn:active {
+            transform: scale(0.93);
+        }
+
+        .nav-wrap {
+            padding: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.26);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            backdrop-filter: blur(20px) saturate(180%);
+            box-shadow:
+                0 6px 20px rgba(20, 25, 50, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            display: inline-flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            position: relative;
+            background: transparent;
+            border: 1px solid transparent;
+            color: #3d3d46;
+            box-shadow: none;
+            transition: color .25s ease,
+                background .3s cubic-bezier(.2, .8, .3, 1),
+                transform .25s cubic-bezier(.2, .8, .3, 1),
+                box-shadow .3s ease,
+                border-color .3s ease;
+        }
+
+        .nav-btn:hover {
+            color: #111;
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .nav-btn:active {
+            transform: scale(0.96);
+        }
+
+        .nav-btn.active {
+            color: #0d0d10;
+            font-weight: 700;
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, 0.9),
+                    rgba(255, 255, 255, 0.58));
+            border-color: rgba(255, 255, 255, 0.9);
+            box-shadow:
+                0 6px 18px rgba(20, 25, 50, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 1),
+                inset 0 -2px 6px rgba(180, 200, 255, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .nav-btn.active::after,
+        .contact-open-btn::after,
+        .search-btn::after {
+            content: "";
+            position: absolute;
+            inset: 1px 1px auto 1px;
+            height: 45%;
+            border-radius: inherit;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+            pointer-events: none;
+        }
+
+        @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+            .contact-open-btn,
+            .search-btn,
+            .nav-wrap,
+            .nav-btn.active {
+                background: rgba(255, 255, 255, 0.9);
+            }
+        }
+
+        .accordion-item {
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, 0.68),
+                    rgba(255, 255, 255, 0.44));
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            backdrop-filter: blur(18px) saturate(180%);
+            box-shadow:
+                0 6px 20px rgba(20, 25, 50, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+            transition: background .32s ease,
+                box-shadow .32s ease,
+                transform .32s cubic-bezier(.2, .8, .3, 1),
+                border-color .32s ease;
+        }
+
+        .accordion-item:hover {
+            box-shadow:
+                0 10px 28px rgba(20, 25, 50, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+            transform: translateY(-1px);
+        }
+
+        .accordion-item.open {
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, 0.82),
+                    rgba(255, 255, 255, 0.62));
+            border-color: rgba(255, 255, 255, 0.92);
+            box-shadow:
+                0 12px 34px rgba(20, 25, 50, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        .accordion-item::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 46%;
+            border-radius: inherit;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+        }
+
+        .accordion-item {
+            position: relative;
+        }
+
+        .accordion-item.level2 {
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, 0.68),
+                    rgba(255, 255, 255, 0.44));
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            backdrop-filter: blur(18px) saturate(180%);
+            box-shadow:
+                0 6px 20px rgba(20, 25, 50, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+        }
+
+        .accordion-item.level2:hover {
+            box-shadow:
+                0 10px 28px rgba(20, 25, 50, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+            transform: translateY(-1px);
+        }
+
+        .accordion-item.level2.open {
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, 0.82),
+                    rgba(255, 255, 255, 0.62));
+            border-color: rgba(255, 255, 255, 0.92);
+            box-shadow:
+                0 12px 34px rgba(20, 25, 50, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        .intro-box {
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, 0.6),
+                    rgba(255, 255, 255, 0.4));
+            border-left: 5px solid rgba(20, 20, 24, 0.85);
+            -webkit-backdrop-filter: blur(14px) saturate(180%);
+            backdrop-filter: blur(14px) saturate(180%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            border-radius: 12px;
+        }
+
+        .modal-card {
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, 0.9),
+                    rgba(255, 255, 255, 0.78));
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow:
+                0 20px 60px rgba(10, 15, 40, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        .rule-table,
+        .specs {
+            background: rgba(255, 255, 255, 0.55);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border-color: rgba(255, 255, 255, 0.7);
+        }
+
+        @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+            .accordion-item,
+            .accordion-item.open,
+            .accordion-item.level2,
+            .intro-box,
+            .modal-card {
+                background: rgba(255, 255, 255, 0.94);
+            }
+        }
+
+        .faq-note {
+            margin: 14px 0 16px;
+            padding: 16px 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 214, 153, 0.85);
+            border-left: 4px solid #e8a33d;
+            background: linear-gradient(180deg,
+                    rgba(255, 246, 228, 0.78),
+                    rgba(255, 240, 214, 0.6));
+            -webkit-backdrop-filter: blur(12px) saturate(170%);
+            backdrop-filter: blur(12px) saturate(170%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .faq-note p {
+            font-size: 15px;
+            line-height: 1.85;
+            color: #8a5a12;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .faq-note p:last-child {
+            margin-bottom: 0;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="top-bar">
+            <div class="brand">
+                <img class="brand-avatar" src="头像.jpg" alt="头像">
+                <div class="site-title">27学习助手</div>
+            </div>
+
+            <div class="top-actions">
+                <button class="contact-open-btn" id="openDisclaimer">免责声明</button>
+
+                <button class="order-open-btn" id="openOrder">下单建议</button>
+
+                <button class="contact-open-btn" id="openContact">联系方式</button>
+
+                <button class="contact-open-btn" id="openLookup">授权查询</button>
+
+                <button class="search-btn" id="openSearch" aria-label="搜索">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="M20 20l-3.6-3.6"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="nav-wrap">
+            <button class="nav-btn active" data-page="page1">使用教程</button>
+            <button class="nav-btn" data-page="page2">在售套餐</button>
+            <button class="nav-btn" data-page="page3">常见问题</button>
+            <button class="nav-btn" data-page="page4">效果展示</button>
+            <button class="nav-btn" data-page="page5">公告通知</button>
+        </div>
+
+        <section class="page active" id="page1">
+            <h1 class="page-title">使用教程</h1>
+
+            <div class="intro-box">
+                <strong>用途说明</strong><br>
+                快捷指令仅供个人学习、练习和复习使用，请遵守考试与平台规则，严禁用于考试作弊或其他要求独立作答的场景。
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>版本选择</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p>无弹窗版只能用于选择题多选题 判断题 解答题无法使用 通用版可以
+如果你们老师开了屏幕录制的话 只能用无弹窗版 但要是没开的话 你可以用通用版本全部题型都可以使用</p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>卡密替换教程</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p>三种设置方式 任选其一即可</p>
+                        <p>快捷指令找客服领取</p>
+
+                        <div class="step-imgs">
+                            <img src="卡密替换教程/1.jpg" alt="卡密替换教程 第 1 步">
+                            <img src="卡密替换教程/2.jpg" alt="卡密替换教程 第 2 步">
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>三种设置指令方式</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p>三种设置方式，任选其一即可，点下面每一行的小三角查看图解。</p>
+
+                    <div class="accordion-item level2">
+                        <button class="accordion-header">
+                            <span class="sub-title-wrap">
+                                <span class="sub-title">15pro以上侧边按键</span>
+                                <span class="sub-desc">共 3 张步骤图 · 点右侧三角查看</span>
+                            </span>
+                            <span class="arrow"></span>
+                        </button>
+                        <div class="accordion-body">
+                            <div class="pad">
+                                <div class="step-imgs">
+                            <img src="三种设置方式/15pro以上侧边按键/1.jpg" alt="15pro以上侧边按键 第 1 步">
+                            <img src="三种设置方式/15pro以上侧边按键/2.jpg" alt="15pro以上侧边按键 第 2 步">
+                            <img src="三种设置方式/15pro以上侧边按键/3.jpg" alt="15pro以上侧边按键 第 3 步">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item level2">
+                        <button class="accordion-header">
+                            <span class="sub-title-wrap">
+                                <span class="sub-title">双击背面</span>
+                                <span class="sub-desc">共 6 张步骤图 · 点右侧三角查看</span>
+                            </span>
+                            <span class="arrow"></span>
+                        </button>
+                        <div class="accordion-body">
+                            <div class="pad">
+                                <div class="step-imgs">
+                            <img src="三种设置方式/双击背面/1.jpg" alt="双击背面 第 1 步">
+                            <img src="三种设置方式/双击背面/2.jpg" alt="双击背面 第 2 步">
+                            <img src="三种设置方式/双击背面/3.jpg" alt="双击背面 第 3 步">
+                            <img src="三种设置方式/双击背面/4.jpg" alt="双击背面 第 4 步">
+                            <img src="三种设置方式/双击背面/5.jpg" alt="双击背面 第 5 步">
+                            <img src="三种设置方式/双击背面/6.jpg" alt="双击背面 第 6 步">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item level2">
+                        <button class="accordion-header">
+                            <span class="sub-title-wrap">
+                                <span class="sub-title">悬浮球</span>
+                                <span class="sub-desc">共 4 张步骤图 · 点右侧三角查看</span>
+                            </span>
+                            <span class="arrow"></span>
+                        </button>
+                        <div class="accordion-body">
+                            <div class="pad">
+                                <div class="step-imgs">
+                            <img src="三种设置方式/悬浮球/1.jpg" alt="悬浮球 第 1 步">
+                            <img src="三种设置方式/悬浮球/2.jpg" alt="悬浮球 第 2 步">
+                            <img src="三种设置方式/悬浮球/3.jpg" alt="悬浮球 第 3 步">
+                            <img src="三种设置方式/悬浮球/4.jpg" alt="悬浮球 第 4 步">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>悬浮窗修改</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p>悬浮窗修改步骤见下图。</p>
+
+                        <div class="step-imgs">
+                            <img src="悬浮窗修改/1.png" alt="悬浮窗修改 第 1 步">
+                            <img src="悬浮窗修改/2.jpg" alt="悬浮窗修改 第 2 步">
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>教师端判断</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p>教师端页面判定如下，点开查看。</p>
+
+                        <img src="教师端页面判定.jpg" alt="教师端页面判定">
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>做题速度</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p class="acc-caption">旁白 v4.0 · iOS 27 及以上</p>
+
+                        <div class="rule-table">
+                            <div class="rule-row">
+                                <span class="rule-k">免截图</span>
+                                <span class="rule-v">直接识别屏幕文字</span>
+                            </div>
+                            <div class="rule-row">
+                                <span class="rule-k">不切屏</span>
+                                <span class="rule-v">留在当前页面获取反馈</span>
+                            </div>
+                            <div class="rule-row">
+                                <span class="rule-k">约 5 秒/题</span>
+                                <span class="rule-v">体验目标，实际耗时因网络和模型而异</span>
+                            </div>
+                        </div>
+
+                        <p>在当前练习页识别屏幕文字，调用 DeepSeek、Kimi 等模型。模型调用需授权码。</p>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="page2">
+            <h1 class="page-title">在售套餐</h1>
+
+            <div class="plan-card">
+                <div class="plan-info">
+                    <div class="plan-name-row">
+                        <span class="plan-name">百次</span>
+                        <span class="plan-badge">在售</span>
+                    </div>
+                    <div class="plan-meta">100 次 / 每日 100 次</div>
+                    <div class="plan-meta">有效期 60 天</div>
+                    <div class="plan-model">DeepSeek V4 Flash</div>
+                </div>
+                <div class="plan-price">¥7.00</div>
+            </div>
+
+            <div class="plan-card">
+                <div class="plan-info">
+                    <div class="plan-name-row">
+                        <span class="plan-name">三百</span>
+                        <span class="plan-badge">在售</span>
+                    </div>
+                    <div class="plan-meta">300 次 / 每日 300 次</div>
+                    <div class="plan-meta">有效期 60 天</div>
+                    <div class="plan-model">DeepSeek V4 Flash</div>
+                </div>
+                <div class="plan-price">¥12.00</div>
+            </div>
+
+            <div class="plan-card">
+                <div class="plan-info">
+                    <div class="plan-name-row">
+                        <span class="plan-name">五百次</span>
+                        <span class="plan-badge">在售</span>
+                    </div>
+                    <div class="plan-meta">500 次 / 每日 500 次</div>
+                    <div class="plan-meta">有效期 60 天</div>
+                    <div class="plan-model">DeepSeek V4 Flash</div>
+                </div>
+                <div class="plan-price">¥17.00</div>
+            </div>
+
+            <div class="plan-card">
+                <div class="plan-info">
+                    <div class="plan-name-row">
+                        <span class="plan-name">千次</span>
+                        <span class="plan-badge">在售</span>
+                    </div>
+                    <div class="plan-meta">1,000 次 / 每日 500 次</div>
+                    <div class="plan-meta">有效期 60 天</div>
+                    <div class="plan-model">DeepSeek V4 Flash</div>
+                </div>
+                <div class="plan-price">¥22.00</div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>购买与开通流程</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p>点击右上角联系方式 添加客服</p>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="page3">
+            <h1 class="page-title">常见问题</h1>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>学习通开启了 截屏、切屏 自动交卷，能使用吗？</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p>27学习助手所有指令不含任何「截屏、切屏」动作，可以放心的是使用指令不会触发 自动交卷风险！</p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>学习通开启了 屏幕共享 ，还有办法使用吗？</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p>根据实际测试情况来看，所谓屏幕共享，也就是会随机抓取屏幕截图，学习通后台会使用 AI 自动比对页面完整度，来判断是否异常。低于 75% 就会自动标记为异常。<br>因此，在这个前提下 屏幕共享 开启后，使用 v4.0 通用版，有概率会被截到答案弹窗。所以还是建议使用「v4.0 无弹窗版」来应对。</p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>我用了体验码 感觉还不错，怎么选模型套餐？</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p>体验码使用 DeepSeek 模型，可以直接选 DeepSeek 对应套餐即可！</p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>需要先购买才能体验吗？</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p>不需要，所有版本旁白指令导入时已预填体验授权码。<br>直接按教程设置好对应启动方式，即可体验试用！</p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>能同时使用旁白 4.0 通用版和无弹窗版吗？</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p>可以。两个版本可以同时安装，也可以分别绑定不同的启动方式，按需使用。使用同一个授权码时，两版共用每日上限和总额度，不会各算一份。</p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>不同版本的指令可以共用一个授权码吗？</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p>可以。当前接入27学习助手的旁白 4.0 通用版、4.0 无弹窗版和 3.0 通用版，可以使用同一个有效的个人授权码。换版本不用重新购买，剩余次数和有效期也不会重置。已下线、未接入27学习助手 的旧指令不适用。</p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>总调用次数和每日上限怎么计算？</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p>总调用次数是有效期内可用的总额度。每日上限按北京时间每天零点重置，调用仍受总剩余额度约束。<br>如默认每日上限不够你用，可以向我申请调整，最高调到与总次数一致！</p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>每日上限是什么意思？可以调整吗？</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p>每日上限是一个授权码一天最多能调用的次数，按北京时间每天 0 点重置。例如，每日上限是 200 次、总剩余额度只有 80 次，那当天最多还能用 80 次。每日上限可以由后台调整，用户不能自行修改；有需要请联系27学习助手。调整每日上限不会增加总额度，也不会延长有效期。</p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>图片题和公式能读取吗？</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p>旁白指令以可读取的文字为输入。公式能否使用取决于当前页面如何呈现，如果是以普通文本格式呈现，可以读取，反之不行。纯图片题目前无法读取！（需要借助旁白手势才可以--等待后续其他版本！）</p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>在哪里查看有效期和历史？</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p>在授权查询页输入个人授权码。可查看最近 30 次调用明细！</p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>真的能做到百分百不被抓吗？</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p>先说结论：<strong>做不到百分百不被抓，只能说概率很小。</strong></p>
+
+                        <div class="faq-note">
+                            <p>❗️具体还是要看监考老师。</p>
+                            <p>如果老师真的愿意一张一张抓拍截图去查看，那谁也没有办法。</p>
+                            <p>目前没有任何工具能做到 100%，我也做不到百分百承诺。</p>
+                        </div>
+
+                        <p>我能做的是把被识别的概率压到很低，但没法给你打保票。如果是那种一分都不能差的考试，建议还是按老师要求正常作答。</p>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="page4">
+            <h1 class="page-title">效果展示</h1>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>无弹窗版效果</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p>下面是「无弹窗版」的实际录屏效果。</p>
+
+                        <video controls playsinline preload="metadata" src="效果/无弹窗.mp4"></video>
+
+                        <p>震动的含义对照：</p>
+
+                        <div class="rule-table">
+                            <div class="rule-row">
+                                <span class="rule-k">单选题</span>
+                                <span class="rule-v">A 到 G 分别震动 1 到 7 次。</span>
+                            </div>
+                            <div class="rule-row">
+                                <span class="rule-k">判断题</span>
+                                <span class="rule-v">正确震动 1 次，错误震动 2 次。</span>
+                            </div>
+                            <div class="rule-row">
+                                <span class="rule-k">多选题</span>
+                                <span class="rule-v">每个选项各震一组，组间默认停 1 秒。比如 A、C 会先震 1 次，停 1 秒，再震 3 次。</span>
+                            </div>
+                        </div>
+
+                        <p class="rule-tip">可在指令里调整多选题的组间停顿。</p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>通用版</span>
+                    <span class="arrow"></span>
+                </button>
+                <div class="accordion-body">
+                    <div class="pad">
+                        <p>下面是「通用版」的实际录屏效果。</p>
+
+                        <video controls playsinline preload="metadata" src="效果/通用版.mp4"></video>
+
+                        <p>两个版本可同时安装，按需切换使用。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="page" id="page5">
+            <h1 class="page-title">考前重要提醒</h1>
+
+            <div class="alert-box">
+                <p class="alert-em">‼️‼️‼️ 这是一个重要提醒！</p>
+                <p>要以进入考试的时候提示这个弹窗为准！</p>
+                <p>不要相信发布的考前须知！（都是唬人的）</p>
+                <p>考前出现这个弹窗，使用无弹窗版！</p>
+                <p>考前没有这个弹窗，随便用！</p>
+            </div>
+
+            <div class="pad">
+                <img src="屏幕录制.jpg" alt="屏幕录制提示弹窗示意">
+
+                <div class="notice-text">
+                    <p class="notice-strong">我先在这里说下原理：</p>
+                    <p>学** App，需要让用户主动开启屏幕录制的目的，就是为了让学某通可以获得 iOS 的截屏权限。可以随机截屏获取你的屏幕，来分析是否桌面异常（另外，这个分析也是 AI 自动分析，页面完整率低于 75% 就会异常！）。</p>
+                    <p>全程录像不用想了，学** APP 没有那么多内存来存这么多人的直播回放！！！[便便]</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="search-panel" id="searchPanel">
+        <div class="search-box">
+            <div class="search-input-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M20 20l-3.6-3.6"></path>
+                </svg>
+                <input id="searchInput" type="search" placeholder="搜索教程、套餐、常见问题…" autocomplete="off">
+                <button class="search-cancel" id="closeSearch">取消</button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <div class="lookup-view" id="lookupView">
+        <div class="lookup-header">
+            <div class="lookup-header-inner">
+                <div class="lookup-brand">
+                    <img src="头像.jpg" alt="头像">
+                    <span>27学习助手</span>
+                </div>
+                <button class="lookup-back" id="closeLookup">返回</button>
+            </div>
+        </div>
+
+        <div class="lookup-main">
+            <div>
+                <h1 class="lookup-title">授权查询</h1>
+                <p class="lookup-sub">输入授权码，查看有效期和最近 30 次调用。</p>
+                <div class="lookup-divider"></div>
+            </div>
+
+            <div class="lookup-card">
+                <label for="lookupCode">个人授权码</label>
+
+                <form class="lookup-row" id="lookupForm" onsubmit="return doLookup(event)">
+                    <div class="lookup-field">
+                        <input id="lookupCode" type="password" autocomplete="off" spellcheck="false"
+                               placeholder="粘贴以 kjs_ 开头的授权码" maxlength="150" required>
+                        <button type="button" class="lookup-eye" id="lookupEye">显示</button>
+                    </div>
+                    <button type="submit" class="lookup-submit">查询</button>
+                </form>
+
+                <p class="lookup-status" id="lookupStatus"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="lightbox" id="mediaLightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="关闭">×</button>
+        <div id="lightboxContent"></div>
+    </div>
+
+    <div class="notice-mask" id="noticeMask">
+        <div class="notice-card">
+
+            <h2>使用须知</h2>
+
+            <p class="notice-sub">请先阅读以下内容，倒计时结束后才能进入网站</p>
+
+            <div class="notice-body" id="noticeBody">
+                <p><strong>1. 适用范围</strong><br>手机最好是14Pro以上 带灵动岛 系统必须是ios27以上!!!</p>
+
+                <p><strong>1. 用途范围</strong><br>本站提供的快捷指令仅供个人学习、练习和复习使用，请勿用于任何违规场景。</p>
+
+                <p><strong>2. 合规提醒</strong><br>请遵守所在学校、考试与平台规则，严禁用于考试作弊或其他要求独立作答的场合。因违规使用产生的后果由使用者自行承担。</p>
+
+                <p><strong>3. 套餐说明</strong><br>购买前请确认总次数、每日上限与 60 天有效期；虚拟服务一经开通不支持退款。</p>
+
+                <p><strong>4. 数据说明</strong><br>本站不收集你的账号密码与考试内容，仅记录授权码的调用次数用于额度统计。</p>
+
+                <p><strong>5. 风险提示</strong><br>网络环境与平台规则可能变化，如遇指令失效，请通过页面右上角「联系方式」联系我们处理。</p>
+
+            </div>
+
+            <button class="notice-btn" id="noticeBtn" disabled onclick="closeNotice()">请阅读（5s）</button>
+
+            <div class="notice-tip">阅读完即代表已同意本网站的一切条款与说明</div>
+
+        </div>
+    </div>
+
+    <div class="notice-mask hide" id="noticeMask2">
+        <div class="notice-card">
+
+            <h2>重要通知</h2>
+
+            <p class="notice-sub">请认真阅读以下内容</p>
+
+            <div class="notice-body">
+                <p><strong>1. 先咨询</strong><br>可以先加右上角「联系方式」里的 QQ 咨询，把想了解的型号、价格、用法都问清楚。</p>
+
+                <p><strong>2. 再决定</strong><br>先把网站内容看完，确定要买了再来找我加 V，领取具体教程 / 体验版体验。</p>
+
+                <p><strong>3. 添加提醒</strong><br>这两天咨询的人有点多，V 有点风控，确实要买再加；加上之后发一张聊天截图，我就知道是你。</p>
+            </div>
+
+            <button class="notice-btn" id="noticeBtn2" disabled onclick="closeNotice2()">请阅读（3s）</button>
+
+            <div class="notice-tip">阅读完即代表已同意本网站的一切条款与说明</div>
+
+        </div>
+    </div>
+
+    <div class="modal-mask" id="disclaimerMask">
+        <div class="modal-card">
+            <h3>免责声明</h3>
+
+            <div class="disclaimer-body">
+                <p>本站提供的快捷指令、教程与相关素材，仅供个人学习、练习和复习使用，不构成任何形式的考试辅助或作弊工具。</p>
+                <p>使用者须自行遵守所在学校、考试机构与平台的规章制度，严禁将本站内容用于考试作弊、代考、违规获取答案等行为。</p>
+                <p>因使用者违规操作导致的成绩判定、纪律处分、账号封禁、设备异常等一切后果，由使用者本人承担，本站不承担任何责任。</p>
+                <p>站内展示的效果、耗时与识别情况均为实测参考，实际表现会随网络、设备、系统版本和模型状态变化，本站不作效果承诺。</p>
+                <p>虚拟服务一经开通不支持退款。继续使用即表示你已阅读并同意以上条款。</p>
+            </div>
+
+            <button class="modal-close" id="closeDisclaimer">我已了解</button>
+        </div>
+    </div>
+
+    <div class="modal-mask" id="orderMask">
+        <div class="modal-card">
+            <h3>下单建议</h3>
+
+            <div class="advice-body">
+                <p>要下单抓紧来，很多都要月底。</p>
+                <p>最近客户越来越多了，月底肯定非常忙，到时候信息肯定回不过来（两个 V 一个 Q，现在有时候都回不过来了），更别说月底了。</p>
+                <p class="advice-em">不要一时犹豫而耽误大事。</p>
+                <p>有效期都是两个月，提前买也不会过期。</p>
+            </div>
+
+            <button class="modal-close" id="closeOrder">我知道了</button>
+        </div>
+    </div>
+
+    <div class="modal-mask" id="contactMask">
+        <div class="modal-card">
+            <h3>联系方式</h3>
+
+            <div class="qr-box">
+                <img src="二维码.jpg" alt="微信二维码" id="qrImg">
+                <div class="qr-title">微信扫码添加</div>
+                <div class="qr-desc">长按二维码识别，或截图后用微信扫一扫</div>
+            </div>
+
+            <div class="contact-row" data-copy="你的微信号">微信：Dyx-2207</div>
+            <div class="contact-row" data-copy="hello@example.com">邮箱：3321701186@qq.com</div>
+            <div class="contact-row" data-copy="400-000-0000">QQ：3321701186</div>
+            <div class="contact-row">服务时间：周一至周日 10:00-22:00</div>
+
+            <button class="modal-close" id="closeContact">关闭</button>
+        </div>
+    </div>
+
+    <script>
+        const navBtns = document.querySelectorAll(".nav-btn");
+        const pages = document.querySelectorAll(".page");
+
+        navBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                navBtns.forEach(b => b.classList.remove("active"));
+                pages.forEach(p => p.classList.remove("active"));
+
+                btn.classList.add("active");
+                document.getElementById(btn.dataset.page).classList.add("active");
+                window.scrollTo({ top: 0 });
+            });
+        });
+
+        document.querySelectorAll(".accordion-header").forEach(header => {
+            header.addEventListener("click", () => {
+                header.parentElement.classList.toggle("open");
+            });
+        });
+
+        var SKIP_NOTICE = false;
+
+        (function noticeCountdown() {
+            if (SKIP_NOTICE) {
+                var skipMask = document.getElementById("noticeMask");
+                if (skipMask) skipMask.classList.add("hide");
+                var skipMask2 = document.getElementById("noticeMask2");
+                if (skipMask2) skipMask2.classList.add("hide");
+                return;
+            }
+
+            var btn = document.getElementById("noticeBtn");
+            var maskNotice = document.getElementById("noticeMask");
+
+            var left = 5;
+
+            document.body.style.overflow = "hidden";
+
+            btn.textContent = "请阅读（" + left + "s）";
+
+            var timer = setInterval(function () {
+                left--;
+                if (left > 0) {
+                    btn.textContent = "请阅读（" + left + "s）";
+                } else {
+                    clearInterval(timer);
+                    btn.disabled = false;
+                    btn.textContent = "我已阅读并同意";
+                }
+            }, 1000);
+        })();
+
+        function closeNotice() {
+            document.getElementById("noticeMask").classList.add("hide");
+
+            var mask2 = document.getElementById("noticeMask2");
+            if (mask2) {
+                mask2.classList.remove("hide");
+                document.body.style.overflow = "hidden";
+                startNotice2();
+                return;
+            }
+
+            document.body.style.overflow = "";
+        }
+
+        var notice2Started = false;
+
+        function startNotice2() {
+            if (notice2Started) return;
+            notice2Started = true;
+
+            var btn2 = document.getElementById("noticeBtn2");
+            if (!btn2) return;
+
+            var left2 = 3;
+            btn2.textContent = "请阅读（" + left2 + "s）";
+
+            var timer2 = setInterval(function () {
+                left2--;
+                if (left2 > 0) {
+                    btn2.textContent = "请阅读（" + left2 + "s）";
+                } else {
+                    clearInterval(timer2);
+                    btn2.disabled = false;
+                    btn2.textContent = "我已阅读";
+                }
+            }, 1000);
+        }
+
+        function closeNotice2() {
+            var mask2 = document.getElementById("noticeMask2");
+            if (mask2) mask2.classList.add("hide");
+            document.body.style.overflow = "";
+        }
+
+        (function zoomMedia() {
+            var box = document.getElementById("mediaLightbox");
+            var holder = document.getElementById("lightboxContent");
+            if (!box) return;
+
+            function open(src, type) {
+                if (!src) return;
+                holder.innerHTML = "";
+                var el;
+                if (type === "video") {
+                    el = document.createElement("video");
+                    el.src = src;
+                    el.controls = true;
+                    el.autoplay = true;
+                    el.playsInline = true;
+                } else {
+                    el = document.createElement("img");
+                    el.src = src;
+                    el.alt = "";
+                }
+                holder.appendChild(el);
+                box.classList.add("show");
+                document.body.style.overflow = "hidden";
+            }
+
+            function close() {
+                box.classList.remove("show");
+                holder.innerHTML = "";
+                document.body.style.overflow = "";
+            }
+
+            document.getElementById("lightboxClose").addEventListener("click", close);
+            box.addEventListener("click", function (e) {
+                if (e.target === box) close();
+            });
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") close();
+            });
+
+            function bind(el, type) {
+                var lastTap = 0;
+                el.addEventListener("dblclick", function (e) {
+                    e.preventDefault();
+                    open(el.currentSrc || el.src, type);
+                });
+                el.addEventListener("touchend", function () {
+                    var now = Date.now();
+                    if (now - lastTap < 350) {
+                        open(el.currentSrc || el.src, type);
+                    }
+                    lastTap = now;
+                });
+            }
+
+            document.querySelectorAll(".pad img").forEach(function (el) { bind(el, "img"); });
+            document.querySelectorAll(".qr-box img").forEach(function (el) { bind(el, "img"); });
+            document.querySelectorAll(".pad video").forEach(function (el) { bind(el, "video"); });
+        })();
+
+        const mask = document.getElementById("contactMask");
+        document.getElementById("openContact").addEventListener("click", () => {
+            mask.classList.add("show");
+        });
+
+        (function siteSearch() {
+            var panel = document.getElementById("searchPanel");
+            var input = document.getElementById("searchInput");
+            var results = document.getElementById("searchResults");
+            if (!panel) return;
+
+            var index = [];
+
+            document.querySelectorAll(".accordion-item, .plan-card").forEach(function (item) {
+                var head = item.querySelector(".accordion-header");
+                if (!head && !item.classList.contains("plan-card")) return;
+
+                var titleEl = item.querySelector(".sub-title") || item.querySelector(".plan-name") || (head ? head.querySelector("span") : null);
+                var title = titleEl ? titleEl.textContent.trim() : "";
+
+                var bodyEl = item.querySelector(".acc-inner") || item.querySelector(".accordion-body") || item.querySelector(".pad");
+                var body = (bodyEl || item).innerText.replace(/\s+/g, " ").trim();
+
+                var pageEl = item.closest(".page");
+                var pageName = "";
+                if (pageEl) {
+                    var navBtn = document.querySelector('.nav-btn[data-page="' + pageEl.id + '"]');
+                    pageName = navBtn ? navBtn.textContent.trim() : "";
+                }
+
+                if (title) {
+                    index.push({ title: title, body: body, page: pageEl ? pageEl.id : "", pageName: pageName, el: item });
+                }
+            });
+
+            function highlight(text, kw) {
+                if (!kw) return text;
+                var i = text.toLowerCase().indexOf(kw.toLowerCase());
+                if (i < 0) return text;
+                return text.slice(0, i) + "<mark>" + text.slice(i, i + kw.length) + "</mark>" + text.slice(i + kw.length);
+            }
+
+            function render(kw) {
+                results.innerHTML = "";
+                if (!kw) {
+                    results.innerHTML = '<div class="search-empty">输入关键词，搜索教程、套餐和常见问题</div>';
+                    return;
+                }
+
+                var lower = kw.toLowerCase();
+                var hits = index.filter(function (item) {
+                    return item.title.toLowerCase().indexOf(lower) > -1 || item.body.toLowerCase().indexOf(lower) > -1;
+                });
+
+                if (!hits.length) {
+                    results.innerHTML = '<div class="search-empty">没有找到「' + kw + '」相关内容</div>';
+                    return;
+                }
+
+                hits.slice(0, 30).forEach(function (item) {
+                    var div = document.createElement("div");
+                    div.className = "search-hit";
+
+                    var snippet = item.body;
+                    var pos = snippet.toLowerCase().indexOf(lower);
+                    if (pos > 40) snippet = "…" + snippet.slice(pos - 30);
+                    snippet = snippet.slice(0, 80);
+
+                    div.innerHTML =
+                        "<b>" + highlight(item.title, kw) + "</b>" +
+                        "<span>" + highlight(snippet, kw) + "</span>" +
+                        (item.pageName ? "<em>" + item.pageName + "</em>" : "");
+
+                    div.addEventListener("click", function () {
+                        jumpTo(item);
+                    });
+
+                    results.appendChild(div);
+                });
+            }
+
+            function jumpTo(item) {
+                closePanel();
+
+                var pageEl = item.page ? document.getElementById(item.page) : null;
+                if (pageEl) {
+                    var navBtn = document.querySelector('.nav-btn[data-page="' + item.page + '"]');
+                    if (navBtn) navBtn.click();
+                }
+
+                var parents = [];
+                var p = item.el.parentElement;
+                while (p) {
+                    if (p.classList && p.classList.contains("accordion-item")) parents.push(p);
+                    p = p.parentElement;
+                }
+                parents.reverse().forEach(function (acc) {
+                    acc.classList.add("open");
+                });
+
+                item.el.classList.add("open");
+
+                setTimeout(function () {
+                    item.el.scrollIntoView({ behavior: "smooth", block: "center" });
+                    item.el.classList.add("flash");
+                    setTimeout(function () { item.el.classList.remove("flash"); }, 1700);
+                }, 120);
+            }
+
+            function openPanel() {
+                panel.classList.add("show");
+                document.body.style.overflow = "hidden";
+                render(input.value.trim());
+                setTimeout(function () { input.focus(); }, 150);
+            }
+
+            function closePanel() {
+                panel.classList.remove("show");
+                document.body.style.overflow = "";
+            }
+
+            document.getElementById("openSearch").addEventListener("click", openPanel);
+            document.getElementById("closeSearch").addEventListener("click", closePanel);
+            panel.addEventListener("click", function (e) {
+                if (e.target === panel) closePanel();
+            });
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") closePanel();
+            });
+
+            var timer = null;
+            input.addEventListener("input", function () {
+                clearTimeout(timer);
+                var kw = input.value.trim();
+                timer = setTimeout(function () { render(kw); }, 120);
+            });
+
+            render("");
+        })();
+
+        (function lookupView() {
+            var view = document.getElementById("lookupView");
+            if (!view) return;
+
+            document.getElementById("openLookup").addEventListener("click", function () {
+                view.classList.add("show");
+                document.body.style.overflow = "hidden";
+                var input = document.getElementById("lookupCode");
+                if (input) setTimeout(function () { input.focus(); }, 200);
+            });
+
+            function closeLookup() {
+                view.classList.remove("show");
+                document.body.style.overflow = "";
+            }
+
+            document.getElementById("closeLookup").addEventListener("click", closeLookup);
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") closeLookup();
+            });
+
+            var eye = document.getElementById("lookupEye");
+            var input = document.getElementById("lookupCode");
+            eye.addEventListener("click", function () {
+                if (input.type === "password") {
+                    input.type = "text";
+                    eye.textContent = "隐藏";
+                } else {
+                    input.type = "password";
+                    eye.textContent = "显示";
+                }
+            });
+        })();
+
+        function doLookup(e) {
+            e.preventDefault();
+            var code = (document.getElementById("lookupCode").value || "").trim();
+            var status = document.getElementById("lookupStatus");
+
+            if (!code) {
+                status.className = "lookup-status";
+                status.textContent = "请先粘贴授权码。";
+                return false;
+            }
+            if (code.indexOf("kjs_") !== 0) {
+                status.className = "lookup-status";
+                status.textContent = "授权码格式不对，应以 kjs_ 开头，请检查是否漏复制或多复制了字符。";
+                return false;
+            }
+            status.className = "lookup-status ok";
+            status.textContent = "授权码格式正确。本页为静态页面，实时额度与调用记录请到官方授权查询页查看，或联系客服帮你查。";
+            return false;
+        }
+
+        (function disclaimerModal() {
+            var maskDisc = document.getElementById("disclaimerMask");
+            if (!maskDisc) return;
+
+            document.getElementById("openDisclaimer").addEventListener("click", function () {
+                maskDisc.classList.add("show");
+            });
+
+            function closeDisc() {
+                maskDisc.classList.remove("show");
+            }
+
+            document.getElementById("closeDisclaimer").addEventListener("click", closeDisc);
+            maskDisc.addEventListener("click", function (e) {
+                if (e.target === maskDisc) closeDisc();
+            });
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") closeDisc();
+            });
+        })();
+
+        const orderMask = document.getElementById("orderMask");
+        document.getElementById("openOrder").addEventListener("click", () => {
+            orderMask.classList.add("show");
+        });
+        document.getElementById("closeOrder").addEventListener("click", () => {
+            orderMask.classList.remove("show");
+        });
+        orderMask.addEventListener("click", e => {
+            if (e.target === orderMask) orderMask.classList.remove("show");
+        });
+
+        function closeModal() {
+            mask.classList.remove("show");
+        }
+
+        document.getElementById("closeContact").addEventListener("click", closeModal);
+        mask.addEventListener("click", e => {
+            if (e.target === mask) closeModal();
+        });
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") closeModal();
+        });
+
+        document.querySelectorAll(".contact-row[data-copy]").forEach(row => {
+            row.addEventListener("click", () => {
+                navigator.clipboard.writeText(row.dataset.copy);
+                row.innerText = "已复制：" + row.dataset.copy;
+            });
+        });
+    </script>
+</body>
+</html>
